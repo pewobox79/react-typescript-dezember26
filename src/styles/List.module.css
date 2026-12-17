@@ -1,0 +1,14 @@
+.ulWrapper {
+    border: 1px solid red;
+    min-height: 100px;
+}
+
+.listItem {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid black
+}
+
+.bought {
+    text-decoration: line-through
+}
