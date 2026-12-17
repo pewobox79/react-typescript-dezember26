@@ -3,10 +3,7 @@ import type { SinglePostType } from "../Posts"
 import '../../../styles/Post.css'
 
 const SinglePost=({title, body}:SinglePostType)=>{
-console.log(body, title)
     const [readState, setReadState] = useState({readMore: false, read: false})
-
-    console.log("readState", readState)
 
     function handleReadMore(){
         setReadState({...readState, readMore:!readState.readMore})
@@ -18,8 +15,8 @@ console.log(body, title)
 
 
     const myClass = readState.read ? "read": ""
-    return <div className="postItem">
-        <div className={myClass} onClick={handleRead}>
+    return <div className="postItem" >
+        <div onClick={handleRead} className={myClass} >
             <h3>{title}</h3>
         {readState.readMore && <p>sadfdsf{body}</p>}
         </div>

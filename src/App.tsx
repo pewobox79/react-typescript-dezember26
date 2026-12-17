@@ -18,8 +18,8 @@ export default function App() {
     {/* <Heading title="Mein Titel" style={{color: "green", backgroundColor: "red"}}/>
     <Heading title='Meine Liste:'/>
     <List data={shoppingItems}/>
-    <Form/> */}
-    <FetchData/>
+    <Form/> 
+    <FetchData/>*/}
     <Posts/>
   
 

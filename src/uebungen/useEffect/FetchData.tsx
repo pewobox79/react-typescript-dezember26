@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react"
 import { BASE_API } from "../../utils/constant"
 
-
-
-
 const FetchData =()=>{
 
     const [userData, setUserData] = useState<{id:number, username:string}[]>([])
