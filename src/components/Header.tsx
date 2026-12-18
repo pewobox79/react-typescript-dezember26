@@ -5,10 +5,10 @@ const Header = () => {
     return <header>
         <nav>
             <div>
-                <Link to="/">Homepage</Link>
+                <Link to="/">Homepage</Link><br/>
             </div>
             <div>
-                <Link to="/aboutme">AboutMe</Link>
+                <Link to="/artikel">AboutMe</Link>
             </div>
         </nav>
     </header>

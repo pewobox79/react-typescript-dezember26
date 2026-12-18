@@ -6,6 +6,7 @@ function Counter() {
     //Der Setter von useState() ersetzt den bisherigen State-Wert vollständig. Bei einem Objekt müssen die unveränderten Eigenschaften daher übernommen werden.
     const increment = () => {
         setCount(prevCount => prevCount + 1);
+        setCount(prevCount => prevCount + 1);
     };
 
     const decrement = () => {

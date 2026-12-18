@@ -13,6 +13,7 @@ class Counter extends React.Component {
         this.setState(prevState => ({
             count: prevState.count + 1
         }));
+        console.log("count in increment", this.state)
     };
 
     decrement = () => {

@@ -3,8 +3,10 @@ import Homepage from "../pages/Homepage";
 import MainLayout from "../layouts/MainLayout";
 import Aboutme from "../pages/Aboutme";
 import Form from "../components/Form/Form";
-import List from "../components/List/List";
 import Posts from "../components/Posts/Posts";
+import SinglePostPage from "../pages/SinglePostPage";
+import { BASE_API } from "../utils/constant";
+import ErrorPage from "../pages/ErrorPage";
 
 export const router = createBrowserRouter([
 
@@ -15,17 +17,38 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 Component: Homepage,
-            }, {
+            },
+            {
+                path: "*",
+                loader: ({params})=>{
+                    console.log("catchall",params["*"]?.split("/") )
+                    return params["*"]?.split("/")
+                },
+                Component: ErrorPage
+            },
+            {
                 path: "aboutme",
-                Component: Aboutme,
-                children:[
+                //Component: Aboutme,
+                children: [
                     {
-                       path: "peter",
-                       Component: Form 
+                        path: "artikel",
+                        Component: Posts
                     },
                     {
-                       path: "klaus",
-                       Component: Posts 
+                        path: "artikel/:postId",
+                        loader: async ({ params }) => {
+                            try {
+                                const response = await fetch(`${BASE_API}/posts/${params.postId}`)
+                                if (!response.ok) {
+                                    throw Error("failed to fetch")
+                                }
+                                return await response.json()
+
+                            } catch (err) {
+                                console.log("error", err)
+                            }
+                        },
+                        Component: SinglePostPage
                     }
                 ]
             }

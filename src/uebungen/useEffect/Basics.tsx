@@ -17,7 +17,7 @@ const Basic = () => {
         // clean up function => läuft erst beim zweiten mal wenn effect vollständig durchlaufen ist! early return 
         // stoppt useEffect frühzeitig
         return ()=>{
-            console.log("clean runs")
+            console.log("clean runs")   
             div.remove()
         }
 
