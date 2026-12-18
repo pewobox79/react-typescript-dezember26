@@ -1,37 +1,33 @@
-import { useContext, useRef, type SubmitEvent } from "react"
+import { useContext, type SubmitEvent } from "react"
 import TextInput from "./_components/TextInput"
 import { UserContext } from "../../context/context"
 
 
 export const DEFAULT_USER_VALUES = {
     username: "",
-    password: ""
+    password: "",
+    isLoggedIn: false
 }
 
 const Form = () => {
 
-    const {user, setUser} = useContext(UserContext)
+    const { user, setUser } = useContext(UserContext)
 
-    const vornameRef = useRef<React.Ref<HTMLInputElement> | null>(null)
+    function handleChange(event: { target: { name: string, value: string } }) {
 
-    function handleChange(event:{target: {name: string, value: string}}){
+        const { name, value } = event.target
 
-        const {name, value} = event.target
-    
-        setUser({...user, [name]: value })
-        
+        setUser({ ...user, [name]: value })
+
     }
 
-    function handleSubmit(event:SubmitEvent){
+    function handleSubmit(event: SubmitEvent) {
         event.preventDefault()
-        console.log("ref", vornameRef)
-        //alert(`data submitted ${JSON.stringify(user)}`)
+        const isValid = user.username.length > 1 && user.password.length > 1
+        setUser({ ...user, isLoggedIn: isValid })
     }
-console.log("vornRef", vornameRef.current)
-    console.log("user", user)
+
     return <form onSubmit={handleSubmit}>
-        <input name="vorname" ref={vornameRef} />
-        
         <TextInput
             name="username"
             value={user.username}

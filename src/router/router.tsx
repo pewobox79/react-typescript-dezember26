@@ -7,9 +7,9 @@ import Posts from "../components/Posts/Posts";
 import SinglePostPage from "../pages/SinglePostPage";
 import { BASE_API } from "../utils/constant";
 import ErrorPage from "../pages/ErrorPage";
+import AuthLayout from "../layouts/AuthLayout";
 
 export const router = createBrowserRouter([
-
     {
         path: "/",
         Component: MainLayout,
@@ -17,6 +17,10 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 Component: Homepage,
+            },
+            {
+                path: "login",
+                Component: Form
             },
             {
                 path: "*",
@@ -28,7 +32,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "aboutme",
-                //Component: Aboutme,
+                Component: AuthLayout,
                 children: [
                     {
                         path: "artikel",

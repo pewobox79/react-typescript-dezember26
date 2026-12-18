@@ -14,6 +14,7 @@ export const NumberContext = createContext<NumberContextType | null>(null)
 type UserType ={
     username: string
     password: string
+    isLoggedIn: boolean
 }
 type UserContextType ={
     user: UserType,

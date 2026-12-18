@@ -8,7 +8,10 @@ const Header = () => {
                 <Link to="/">Homepage</Link><br/>
             </div>
             <div>
-                <Link to="/artikel">AboutMe</Link>
+                <Link to="/aboutme/artikel">Aboutme</Link>
+            </div>
+            <div>
+                <Link to="/artikel">Artikel</Link>
             </div>
         </nav>
     </header>
